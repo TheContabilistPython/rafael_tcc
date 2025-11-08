@@ -1,0 +1,12 @@
+{
+  "name": "biblioteca-dashboard-frontend",
+  "version": "1.0.0",
+  "description": "Frontend static server for biblioteca dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

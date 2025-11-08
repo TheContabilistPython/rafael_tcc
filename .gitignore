@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+env/
+venv/
+ENV/
+.Python
+pyvenv.cfg
+
+# Byte-compiled / optimized / DLL files
+*.pyc
+*.pyo
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# VSCode
+.vscode/
+
+# Node
+node_modules/
+
+# Frontend build (if any)
+frontend/build/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local settings
+.local_settings.py
+
+# CSVs (keep them? by default we include them, but if you want to avoid pushing large CSVs uncomment below)
+#*.csv

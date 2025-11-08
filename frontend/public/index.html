@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard - Biblioteca Chapecó</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2">
+    <!-- favicon: make sure a file named favicon.ico is placed in frontend/public/ -->
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+</head>
+<body>
+    <header class="page-header">
+      <img src="favicon.ico" alt="logo" class="favicon-img" onerror="this.style.display='none'">
+      <h1>Dashboard - Biblioteca Chapecó</h1>
+    </header>
+  <div class="container">
+    <div class="sources-select" style="margin-bottom:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <label style="color:#58616a">Planilhas:</label>
+      <select id="sourceSelect" multiple size="4" style="min-width:320px;padding:6px;border-radius:6px;border:1px solid #e6eef2;background:#fff"></select>
+      <button id="applySources" style="padding:6px 10px;border-radius:6px;border:0;background:var(--accent);color:#fff;cursor:pointer">Aplicar</button>
+      <div class="small-muted" style="margin-left:8px">Segure Ctrl (ou Cmd) para selecionar múltiplas</div>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">Livros atualmente emprestados</div>
+        <div id="currentBorrowed" class="card-value">—</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Pessoas diferentes que emprestaram</div>
+        <div id="uniqueBorrowers" class="card-value">—</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Pessoa com mais empréstimos</div>
+        <div id="topBorrower" class="card-value">—</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Total de registros</div>
+        <div id="totalLoans" class="card-value">—</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="panel panel-chart">
+        <h3>Obras que mais aparecem</h3>
+        <div class="chart-wrap"><canvas id="topWorksChart"></canvas></div>
+      </section>
+      <div>
+        <section class="panel panel-list">
+          <h3>Últimos 10 empréstimos</h3>
+          <ul id="last10" class="list"></ul>
+        </section>
+        <section class="panel panel-list" style="margin-top:12px">
+          <h3>Top 50 pessoas (mais empréstimos)</h3>
+          <ol id="topBorrowersList" class="list" style="padding-left:18px"></ol>
+        </section>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="panel panel-stats">
+        <h3>Estatísticas básicas</h3>
+        <div class="small-muted">Duração média e mediana (dias), percentuais de devolução atrasada</div>
+        <div class="stats-cards" style="margin-top:12px; display:flex; gap:12px;">
+          <div class="stat-card">
+            <div class="stat-title">Geral</div>
+            <div>Duração média (dias): <strong id="stat-geral-avg">—</strong></div>
+            <div>Mediana (dias): <strong id="stat-geral-med">—</strong></div>
+            <div>Ativos: <strong id="stat-geral-active">—</strong></div>
+            <div>% ativos: <strong id="stat-geral-pct">—</strong></div>
+            <div>Atrasados: <strong id="stat-geral-ov">—</strong> (<span id="stat-geral-ovpct">—</span>%)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-title">Masculino</div>
+            <div>Duração média (dias): <strong id="stat-masc-avg">—</strong></div>
+            <div>Mediana (dias): <strong id="stat-masc-med">—</strong></div>
+            <div>Ativos: <strong id="stat-masc-active">—</strong></div>
+            <div>% ativos: <strong id="stat-masc-pct">—</strong></div>
+            <div>Atrasados: <strong id="stat-masc-ov">—</strong> (<span id="stat-masc-ovpct">—</span>%)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-title">Feminino</div>
+            <div>Duração média (dias): <strong id="stat-fem-avg">—</strong></div>
+            <div>Mediana (dias): <strong id="stat-fem-med">—</strong></div>
+            <div>Ativos: <strong id="stat-fem-active">—</strong></div>
+            <div>% ativos: <strong id="stat-fem-pct">—</strong></div>
+            <div>Atrasados: <strong id="stat-fem-ov">—</strong> (<span id="stat-fem-ovpct">—</span>%)</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="stack">
+      <section class="panel panel-chart">
+        <h3>Heatmap por horário (dia da semana × hora)</h3>
+        <div class="controls">
+          <label>Segmento: <select id="hmSegment"><option value="none">Todos</option><option value="age">Faixa etária</option></select></label>
+          <button id="hmReload">Atualizar</button>
+        </div>
+        <div id="heatmap" class="heatmap"></div>
+      </section>
+
+      <section class="panel panel-chart">
+        <h3>Série temporal de empréstimos</h3>
+        <div class="controls">
+          <label>Granularidade: <select id="tsFreq"><option value="day">Diária</option><option value="month">Mensal</option></select></label>
+          <label>Segmento: <select id="tsSegment"><option value="none">Todos</option><option value="age">Faixa etária</option></select></label>
+          <button id="tsReload">Atualizar</button>
+        </div>
+        <div class="chart-wrap"><canvas id="timeseriesChart"></canvas></div>
+      </section>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js?v=2"></script>
+</body>
+</html>
